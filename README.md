@@ -1,1 +1,0 @@
-# BruteForce_Proje_Siber_Guvenlik

@@ -1,0 +1,19 @@
+metric,effect,df_effect,df_error,ss_effect,ms_effect,f_stat,p_value,partial_eta_sq,shapiro_resid_p,levene_p,kruskal_p_by_mode
+attack_rps,defense_mode,2,81,659036.5773,329518.2886,703.8183,6.247427e-52,0.9456,0.0013,0.8443,1.696702e-06
+attack_rps,concurrency_threads,2,81,397807.0966,198903.5483,424.8382,1.141027e-43,0.913,0.0013,0.8443,1.696702e-06
+attack_rps,interaction_mode_x_threads,4,81,141014.5313,35253.6328,75.2983,1.692775e-26,0.7881,0.0013,0.8443,1.696702e-06
+attack_mean_ms,defense_mode,2,81,1473.492,736.746,291.5544,9.839074e-38,0.878,0.0,0.0005,3.878699e-02
+attack_mean_ms,concurrency_threads,2,81,18739.4517,9369.7258,3707.9057,2.296897e-80,0.9892,0.0,0.0005,3.878699e-02
+attack_mean_ms,interaction_mode_x_threads,4,81,1309.5536,327.3884,129.5582,2.278413e-34,0.8648,0.0,0.0005,3.878699e-02
+attack_p95_ms,defense_mode,2,81,2244.1652,1122.0826,197.7628,6.778766e-32,0.83,0.0,0.0003,4.891217e-02
+attack_p95_ms,concurrency_threads,2,81,26983.7892,13491.8946,2377.8956,1.172387e-72,0.9833,0.0,0.0003,4.891217e-02
+attack_p95_ms,interaction_mode_x_threads,4,81,1890.7241,472.681,83.3082,6.627188e-28,0.8045,0.0,0.0003,4.891217e-02
+legit_distinct_fp_rate,defense_mode,2,81,180187.2222,90093.6111,32077.2857,3.790808e-118,0.9987,0.0,0.3636,1.751389e-17
+legit_distinct_fp_rate,concurrency_threads,2,81,28.8889,14.4444,5.1429,7.894282e-03,0.1127,0.0,0.3636,1.751389e-17
+legit_distinct_fp_rate,interaction_mode_x_threads,4,81,14.4444,3.6111,1.2857,2.825087e-01,0.0597,0.0,0.3636,1.751389e-17
+legit_shared_fp_rate,defense_mode,2,81,200000.0,100000.0,,N/A (sabit/sıfır varyans),,,,4.719495e-20
+legit_shared_fp_rate,concurrency_threads,2,81,0.0,0.0,,N/A (sabit/sıfır varyans),,,,4.719495e-20
+legit_shared_fp_rate,interaction_mode_x_threads,4,81,0.0,0.0,,N/A (sabit/sıfır varyans),,,,4.719495e-20
+cpu_process_pct,defense_mode,2,81,17293.8298,8646.9149,117.0642,1.273203e-24,0.743,0.3517,0.1169,1.459147e-11
+cpu_process_pct,concurrency_threads,2,81,10041.791,5020.8955,67.9742,4.690369e-18,0.6266,0.3517,0.1169,1.459147e-11
+cpu_process_pct,interaction_mode_x_threads,4,81,800.2703,200.0676,2.7086,3.578568e-02,0.118,0.3517,0.1169,1.459147e-11

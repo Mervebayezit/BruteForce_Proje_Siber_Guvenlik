@@ -1,0 +1,6 @@
+Flask
+psutil
+numpy
+pandas
+scipy
+matplotlib

@@ -1,0 +1,25 @@
+dosya_adi,sutun_adi,veri_tipi,birim,aciklama
+ham_istekler.csv,run_id,metin,birimsiz,Anonim bağımsız deney koşusu kimliği (ör. D1_R01)
+ham_istekler.csv,exp_id,metin,birimsiz,3x3 deney matrisi senaryo kodu (D1-D9)
+ham_istekler.csv,repetition,tamsayı,tekrar,Senaryo içi bağımsız tekrar numarası (1-10)
+ham_istekler.csv,defense_mode,metin,birimsiz,"Uygulama katmanı savunma politikası (baseline, ratelimit, dynamic-block)"
+ham_istekler.csv,concurrency_threads,tamsayı,iş parçacığı,"Saldırı istemcisindeki eşzamanlı iş parçacığı sayısı (1, 4, 16)"
+ham_istekler.csv,client_role,metin,birimsiz,"İstemci rolü (attacker, legit_distinct_ip, legit_shared_ip)"
+ham_istekler.csv,source_ip,metin,birimsiz,İsteği gönderen kaynak IP adresi
+ham_istekler.csv,request_seq,tamsayı,istek,Rol içi istek sıra numarası
+ham_istekler.csv,http_status,tamsayı,kod,"Sunucudan dönen HTTP durum kodu (200, 401, 403, 429; hata=0)"
+ham_istekler.csv,auth_checked,mantıksal,boolean,İsteğin sunucuda kimlik doğrulama fonksiyonuna girip girmediği (True/False)
+ham_istekler.csv,response_reason,metin,birimsiz,Sunucu JSON yanıtındaki durum açıklaması
+ham_istekler.csv,http_response_time_ms,ondalık,milisaniye (ms),İstemci tarafından gözlemlenen toplam HTTP yanıt süresi (bağlantı açılışından gövde okunana dek)
+ham_istekler.csv,connection_error,tamsayı,adet (0/1),Soket veya zaman aşımı hatası göstergesi
+kosu_ozetleri.csv,attack_duration_s,ondalık,saniye (s),200 saldırı isteğinin toplam tamamlanma süresi
+kosu_ozetleri.csv,attack_rps,ondalık,istek/saniye (rps),Saldırı istek işleme hızı (200 / attack_duration_s)
+kosu_ozetleri.csv,attack_mean_ms / median / std / p95 / p99,ondalık,milisaniye (ms),Koşu içi saldırı HTTP yanıt süresi betimsel istatistikleri
+kosu_ozetleri.csv,c_403_trigger / c_403_blocked,tamsayı,istek,5. hatalı istekte engeli tetikleyen HTTP 403 (1) ile engel sonrası doğrulamaya girmeden reddedilen HTTP 403 sayısı
+kosu_ozetleri.csv,legit_distinct_success_rate,ondalık,yüzde (%),Farklı IP'li meşru kullanıcıların HTTP 200 başarı oranı
+kosu_ozetleri.csv,legit_shared_fp_rate,ondalık,yüzde (%),Saldırganla aynı IP/NAT paylaşan meşru kullanıcıların yanlış engellenme (HTTP 403/429) oranı
+sunucu_kaynak.csv,cpu_process_pct,ondalık,yüzde (%),Koşu boyunca Flask sunucu sürecinin ölçülen işlemci kullanım yüzdesi
+sunucu_kaynak.csv,rss_peak_mb,ondalık,megabayt (MB),Koşu boyunca Flask sunucu sürecinin ulaştığı en yüksek fiziksel bellek (RSS) kullanımı
+wireshark_kosu_metrikleri.csv,total_packets / total_bytes / total_kb_decimal,sayısal,paket / bayt / KB,tcp.port == 5000 filtresiyle yakalanan toplam paket ve ondalık KB (bayt/1000) hacmi
+wireshark_kosu_metrikleri.csv,pps,ondalık,paket/saniye (PPS),İletim katmanı paket yoğunluğu (total_packets / capture_duration_s)
+wireshark_kosu_metrikleri.csv,tcp_syn / tcp_rst / tcp_retransmission,tamsayı,paket,"Yakalanan TCP SYN, TCP RST ve TCP yeniden iletim paket sayıları"

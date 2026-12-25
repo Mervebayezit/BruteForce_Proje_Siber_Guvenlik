@@ -1,0 +1,29 @@
+=== İSTATİSTİKSEL ANALİZ RAPORU (BAĞIMSIZ TEKRARLAR) ===
+Toplam koşu sayısı (n): 90
+Senaryo sayısı: 9 | Tekrar/koşul: 10
+
+--- Savunma Modu Bazında Ortalama Metrikler ---
+baseline: RPS=484.62, MeanLat=11.310 ms, P95Lat=14.595 ms, DistinctFP=0.0%, SharedFP=0.0%, CPU=73.00%
+ratelimit: RPS=303.99, MeanLat=19.958 ms, P95Lat=25.261 ms, DistinctFP=95.2%, SharedFP=100.0%, CPU=101.54%
+dynamic-block: RPS=302.21, MeanLat=19.827 ms, P95Lat=25.113 ms, DistinctFP=94.7%, SharedFP=100.0%, CPU=103.21%
+
+--- İki Faktörlü ANOVA & Kısmi Eta-Kare ---
+Not: Normallik/homojenlik sağlanmadığında Kruskal-Wallis yalnızca savunma modları arası farkı gösterir; etkileşim testini içermez. Sabit (sıfır varyanslı) oranlarda ANOVA uygulanmaz.
+attack_rps | defense_mode: F(2,81)=703.8183, p=6.247427e-52, partial_eta_sq=0.9456, Shapiro_p=0.0013, Levene_p=0.8443, KW_p=1.696702e-06
+attack_rps | concurrency_threads: F(2,81)=424.8382, p=1.141027e-43, partial_eta_sq=0.913, Shapiro_p=0.0013, Levene_p=0.8443, KW_p=1.696702e-06
+attack_rps | interaction_mode_x_threads: F(4,81)=75.2983, p=1.692775e-26, partial_eta_sq=0.7881, Shapiro_p=0.0013, Levene_p=0.8443, KW_p=1.696702e-06
+attack_mean_ms | defense_mode: F(2,81)=291.5544, p=9.839074e-38, partial_eta_sq=0.878, Shapiro_p=0.0, Levene_p=0.0005, KW_p=3.878699e-02
+attack_mean_ms | concurrency_threads: F(2,81)=3707.9057, p=2.296897e-80, partial_eta_sq=0.9892, Shapiro_p=0.0, Levene_p=0.0005, KW_p=3.878699e-02
+attack_mean_ms | interaction_mode_x_threads: F(4,81)=129.5582, p=2.278413e-34, partial_eta_sq=0.8648, Shapiro_p=0.0, Levene_p=0.0005, KW_p=3.878699e-02
+attack_p95_ms | defense_mode: F(2,81)=197.7628, p=6.778766e-32, partial_eta_sq=0.83, Shapiro_p=0.0, Levene_p=0.0003, KW_p=4.891217e-02
+attack_p95_ms | concurrency_threads: F(2,81)=2377.8956, p=1.172387e-72, partial_eta_sq=0.9833, Shapiro_p=0.0, Levene_p=0.0003, KW_p=4.891217e-02
+attack_p95_ms | interaction_mode_x_threads: F(4,81)=83.3082, p=6.627188e-28, partial_eta_sq=0.8045, Shapiro_p=0.0, Levene_p=0.0003, KW_p=4.891217e-02
+legit_distinct_fp_rate | defense_mode: F(2,81)=32077.2857, p=3.790808e-118, partial_eta_sq=0.9987, Shapiro_p=0.0, Levene_p=0.3636, KW_p=1.751389e-17
+legit_distinct_fp_rate | concurrency_threads: F(2,81)=5.1429, p=7.894282e-03, partial_eta_sq=0.1127, Shapiro_p=0.0, Levene_p=0.3636, KW_p=1.751389e-17
+legit_distinct_fp_rate | interaction_mode_x_threads: F(4,81)=1.2857, p=2.825087e-01, partial_eta_sq=0.0597, Shapiro_p=0.0, Levene_p=0.3636, KW_p=1.751389e-17
+legit_shared_fp_rate | defense_mode: F(2,81)=nan, p=N/A (sabit/sıfır varyans), partial_eta_sq=nan, Shapiro_p=nan, Levene_p=nan, KW_p=4.719495e-20
+legit_shared_fp_rate | concurrency_threads: F(2,81)=nan, p=N/A (sabit/sıfır varyans), partial_eta_sq=nan, Shapiro_p=nan, Levene_p=nan, KW_p=4.719495e-20
+legit_shared_fp_rate | interaction_mode_x_threads: F(4,81)=nan, p=N/A (sabit/sıfır varyans), partial_eta_sq=nan, Shapiro_p=nan, Levene_p=nan, KW_p=4.719495e-20
+cpu_process_pct | defense_mode: F(2,81)=117.0642, p=1.273203e-24, partial_eta_sq=0.743, Shapiro_p=0.3517, Levene_p=0.1169, KW_p=1.459147e-11
+cpu_process_pct | concurrency_threads: F(2,81)=67.9742, p=4.690369e-18, partial_eta_sq=0.6266, Shapiro_p=0.3517, Levene_p=0.1169, KW_p=1.459147e-11
+cpu_process_pct | interaction_mode_x_threads: F(4,81)=2.7086, p=3.578568e-02, partial_eta_sq=0.118, Shapiro_p=0.3517, Levene_p=0.1169, KW_p=1.459147e-11
